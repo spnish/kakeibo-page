@@ -1,0 +1,267 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  color: #1f3447;
+  background: #edf5fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #edf5fb;
+}
+
+header {
+  border-bottom: 1px solid #d6e4ef;
+  background: #ffffff;
+}
+
+header h1 {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 32px;
+  color: #205a82;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+.app-layout {
+  max-width: 1180px;
+  margin: 32px auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.entry-panel,
+.summary-panel,
+.list-panel {
+  border: 1px solid #d9e6f0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(49, 96, 130, 0.08);
+}
+
+.entry-panel {
+  grid-row: 1 / span 2;
+  padding: 28px;
+}
+
+.summary-panel,
+.list-panel {
+  padding: 24px 28px;
+}
+
+section h2 {
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5eff6;
+  color: #234e69;
+  font-size: 18px;
+}
+
+.entry-panel form p {
+  margin: 0 0 20px;
+}
+
+.entry-panel #form-message {
+  min-height: 1.5em;
+  margin: 16px 0 0;
+  color: #456276;
+  font-size: 14px;
+}
+
+.entry-panel label,
+.entry-panel legend {
+  display: block;
+  margin-bottom: 8px;
+  color: #3a5265;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.entry-panel input[type="text"],
+.entry-panel input[type="date"],
+.entry-panel input[type="number"] {
+  width: 100%;
+  height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #bdceda;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f3447;
+  font: inherit;
+  font-size: 16px;
+}
+
+.entry-panel input:focus {
+  border-color: #4c91bd;
+  outline: 3px solid #dcecf7;
+}
+
+.entry-panel fieldset {
+  margin: 0 0 20px;
+  padding: 4px 0 12px;
+  border: 0;
+}
+
+.entry-panel fieldset label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 24px 0 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.entry-panel input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  margin: 0 7px 0 0;
+  accent-color: #357fa9;
+}
+
+.entry-panel button {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #2d759f;
+  border-radius: 6px;
+  background: #357fa9;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.entry-panel button:hover {
+  background: #2c6f94;
+}
+
+.entry-panel button:focus {
+  outline: 3px solid #cfe3f1;
+  outline-offset: 2px;
+}
+
+.summary-panel dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border: 1px solid #dce8f1;
+  border-radius: 6px;
+  background: #f8fbfd;
+}
+
+.summary-panel dl div {
+  padding: 16px 20px;
+  border-right: 1px solid #dce8f1;
+}
+
+.summary-panel dl div:last-child {
+  border-right: 0;
+}
+
+.summary-panel dt {
+  margin-bottom: 8px;
+  color: #60788a;
+  font-size: 13px;
+}
+
+.summary-panel dd {
+  margin: 0;
+  color: #205a82;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.list-panel {
+  grid-column: 2;
+  overflow-x: auto;
+}
+
+.list-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.list-panel caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.list-panel th,
+.list-panel td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e3edf4;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.list-panel th {
+  background: #edf5fb;
+  color: #456276;
+  font-weight: 700;
+}
+
+.list-panel tbody tr:hover {
+  background: #f7fbfe;
+}
+
+.list-panel td:last-child,
+.list-panel th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 820px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-panel,
+  .list-panel {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  header h1,
+  .app-layout {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .app-layout {
+    margin: 20px auto;
+  }
+
+  .entry-panel,
+  .summary-panel,
+  .list-panel {
+    padding: 20px 16px;
+  }
+
+  .summary-panel dl {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-panel dl div {
+    border-right: 0;
+    border-bottom: 1px solid #dce8f1;
+  }
+
+  .summary-panel dl div:last-child {
+    border-bottom: 0;
+  }
+}
