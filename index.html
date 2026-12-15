@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家計簿</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>家計簿</h1>
+  </header>
+
+  <main class="app-layout">
+    <section class="entry-panel" aria-labelledby="entry-heading">
+      <h2 id="entry-heading">収支を登録</h2>
+
+      <form id="transaction-form">
+        <p>
+          <label for="date">日付</label>
+          <input id="date" name="date" type="date" required>
+        </p>
+
+        <p>
+          <label for="item">品目</label>
+          <input id="item" name="item" type="text" placeholder="例：食費" required>
+        </p>
+
+        <fieldset>
+          <legend>収支区分</legend>
+          <label>
+            <input type="radio" name="transaction-type" value="expense" checked>
+            支出
+          </label>
+          <label>
+            <input type="radio" name="transaction-type" value="income">
+            収入
+          </label>
+        </fieldset>
+
+        <p>
+          <label for="amount">金額</label>
+          <input id="amount" name="amount" type="number" min="0" step="1" placeholder="例：1500" required>
+          円
+        </p>
+
+        <p>
+          <button type="submit">追加</button>
+        </p>
+      </form>
+
+      <p id="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="summary-panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">合計金額</h2>
+      <dl>
+        <div>
+          <dt>収入合計</dt>
+          <dd id="income-total">0円</dd>
+        </div>
+        <div>
+          <dt>支出合計</dt>
+          <dd id="expense-total">0円</dd>
+        </div>
+        <div>
+          <dt>収支合計</dt>
+          <dd id="balance-total">0円</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="list-panel" aria-labelledby="list-heading">
+      <h2 id="list-heading">登録一覧</h2>
+
+      <table>
+        <caption>登録された収支の一覧</caption>
+        <thead>
+          <tr>
+            <th scope="col">日付</th>
+            <th scope="col">品目</th>
+            <th scope="col">区分</th>
+            <th scope="col">金額</th>
+          </tr>
+        </thead>
+        <tbody id="transaction-list"></tbody>
+      </table>
+    </section>
+
+  </main>
+</body>
+</html>
